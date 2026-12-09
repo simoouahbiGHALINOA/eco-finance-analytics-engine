@@ -8,12 +8,16 @@ import (
 )
 
 func main() {
-	result, err := analyticsengine.Execute([]analyticsengine.Command{
-		{ID: "primary", Action: "transaction", Priority: 5},
-		{ID: "secondary", Action: "transaction", Priority: 2},
+	result, err := analyticsengine.SummarizeCashFlows([]analyticsengine.CashEvent{
+		{EventID: "sample-001", PortfolioID: "sample-portfolio", Date: "2026-05-04", Currency: "USD", Kind: "cash_credit", AmountMinor: 25000},
+		{EventID: "sample-002", PortfolioID: "sample-portfolio", Date: "2026-05-04", Currency: "USD", Kind: "cash_debit", AmountMinor: 1250},
 	})
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Printf("Financial operations: %v\n", result.Accepted)
+	fmt.Println("Synthetic portfolio cash-flow summary (minor currency units):")
+	for _, flow := range result {
+		fmt.Printf("%s %s credits=%d debits=%d net=%d events=%d\n",
+			flow.Date, flow.Currency, flow.CreditsMinor, flow.DebitsMinor, flow.NetMinor, flow.EventCount)
+	}
 }

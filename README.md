@@ -1,31 +1,21 @@
 # eco-finance-analytics-engine
 
-A streaming analytics engine that computes reproducible aggregates with bounded windows.
+A deterministic portfolio cash-flow aggregator for operational reporting.
 
-## Domain
+## What it does
 
-This repository implements financial operations behavior around accounts and transaction records.
+`analyticsengine.SummarizeCashFlows` validates dated `cash_credit` and `cash_debit` records, rejects duplicate event IDs and unsupported activity types, and groups accepted events by portfolio, date, and currency. Results include credit/debit totals, net movement in integer minor units, and event counts, sorted consistently for reproducible reports.
 
-## Run
+The command-line example is synthetic and illustrative. The engine is read-only with respect to real portfolios: it does not execute trades, process payments, accept credentials, or give investment or credit advice.
+
+## Run and validate
 
 ```powershell
 go run ./cmd/demo
-```
-
-## Validate
-
-```powershell
 gofmt -w .
 go vet ./...
 go test ./...
 go build ./...
 ```
 
-## Architecture
-
-- Typed domain model
-- Explicit validation and invariants
-- Deterministic core logic
-- Command-line demonstration
-- Unit tests
-- GitHub Actions CI
+See [architecture](docs/architecture.md) and the [project overview](docs/index.html).

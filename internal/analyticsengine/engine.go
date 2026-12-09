@@ -2,41 +2,102 @@ package analyticsengine
 
 import (
 	"errors"
+	"fmt"
+	"math"
 	"sort"
+	"strings"
+	"time"
 )
 
-var ErrInvalidCommand = errors.New("command id and action are required")
+var ErrInvalidCashEvent = errors.New("invalid portfolio cash event")
 
-type Command struct {
-	ID       string
-	Action   string
-	Priority int
+type CashEvent struct {
+	EventID     string
+	PortfolioID string
+	Date        string
+	Currency    string
+	Kind        string
+	AmountMinor int64
 }
 
-type Result struct {
-	Accepted []Command
-	Rejected []Command
+type DailyCashFlow struct {
+	PortfolioID  string
+	Date         string
+	Currency     string
+	CreditsMinor int64
+	DebitsMinor  int64
+	NetMinor     int64
+	EventCount   int
 }
 
-func Execute(commands []Command) (Result, error) {
-	result := Result{}
-	seen := make(map[string]bool)
-	for _, command := range commands {
-		if command.ID == "" || command.Action == "" {
-			return Result{}, ErrInvalidCommand
+type flowKey struct {
+	portfolioID string
+	date        string
+	currency    string
+}
+
+func SummarizeCashFlows(events []CashEvent) ([]DailyCashFlow, error) {
+	groups := make(map[flowKey]*DailyCashFlow)
+	seen := make(map[string]struct{})
+	for _, event := range events {
+		parsedDate, err := time.Parse("2006-01-02", event.Date)
+		if strings.TrimSpace(event.EventID) == "" ||
+			strings.TrimSpace(event.PortfolioID) == "" ||
+			err != nil || parsedDate.Format("2006-01-02") != event.Date ||
+			!validCurrency(event.Currency) ||
+			(event.Kind != "cash_credit" && event.Kind != "cash_debit") ||
+			event.AmountMinor <= 0 {
+			return nil, fmt.Errorf("%w: event id, portfolio, ISO date, currency, kind, and positive amount are required", ErrInvalidCashEvent)
 		}
-		if seen[command.ID] {
-			result.Rejected = append(result.Rejected, command)
-			continue
+		if _, exists := seen[event.EventID]; exists {
+			return nil, fmt.Errorf("%w: duplicate event id %q", ErrInvalidCashEvent, event.EventID)
 		}
-		seen[command.ID] = true
-		result.Accepted = append(result.Accepted, command)
+		seen[event.EventID] = struct{}{}
+		key := flowKey{portfolioID: event.PortfolioID, date: event.Date, currency: event.Currency}
+		flow := groups[key]
+		if flow == nil {
+			flow = &DailyCashFlow{PortfolioID: event.PortfolioID, Date: event.Date, Currency: event.Currency}
+			groups[key] = flow
+		}
+		if event.Kind == "cash_credit" {
+			if event.AmountMinor > math.MaxInt64-flow.CreditsMinor {
+				return nil, fmt.Errorf("%w: credit aggregate overflow", ErrInvalidCashEvent)
+			}
+			flow.CreditsMinor += event.AmountMinor
+		} else {
+			if event.AmountMinor > math.MaxInt64-flow.DebitsMinor {
+				return nil, fmt.Errorf("%w: debit aggregate overflow", ErrInvalidCashEvent)
+			}
+			flow.DebitsMinor += event.AmountMinor
+		}
+		flow.EventCount++
 	}
-	sort.SliceStable(result.Accepted, func(i, j int) bool {
-		if result.Accepted[i].Priority == result.Accepted[j].Priority {
-			return result.Accepted[i].ID < result.Accepted[j].ID
+
+	result := make([]DailyCashFlow, 0, len(groups))
+	for _, flow := range groups {
+		flow.NetMinor = flow.CreditsMinor - flow.DebitsMinor
+		result = append(result, *flow)
+	}
+	sort.Slice(result, func(i, j int) bool {
+		if result[i].PortfolioID != result[j].PortfolioID {
+			return result[i].PortfolioID < result[j].PortfolioID
 		}
-		return result.Accepted[i].Priority > result.Accepted[j].Priority
+		if result[i].Date != result[j].Date {
+			return result[i].Date < result[j].Date
+		}
+		return result[i].Currency < result[j].Currency
 	})
 	return result, nil
+}
+
+func validCurrency(currency string) bool {
+	if len(currency) != 3 || currency != strings.ToUpper(currency) {
+		return false
+	}
+	for _, character := range currency {
+		if character < 'A' || character > 'Z' {
+			return false
+		}
+	}
+	return true
 }

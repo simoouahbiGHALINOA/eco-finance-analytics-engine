@@ -1,0 +1,8 @@
+{
+  "algorithm": "aes-256-gcm",
+  "repository": "eco-finance-analytics-engine",
+  "iv": "h8KYMfppcsm1vBRI",
+  "authTag": "kuKREjELxo0gksJCpD7gvw",
+  "ciphertext": "HK32zlny74iCj-BKvPDQR-WLFoj-anKIf3UvTx4K31I49NKf-xyjX9RO7ZXPQojlj7LWMYR6aF5nGztcUWJMobleq6dfpsb93Bzc7TGAgQVUyOBcjwjg9GJBuoeyyiNVYZdIqhEvHwP23S24uqlQnHZJjBKnq__am1BV_89fFkdqv6Hgi-lhxh_du5aAmSB_jVQ08c_6hr23yynHRnyD_S8tRfbMHa3ZHQfTnUpleGwsvDSbOolUrVJjmDPN3jmcGAHE1vJeRptBA81_jkbIvoQJ0EK2Tj-WU63zA1CaTD3MvLiC9rt10COaAjHegVHUbPp5QfxqIJiFsohuANJT6WGUfz0J6h98hTXsfszjC78_ayd9FuAJ9ONF1exuPwnfNMwzubgOqEPhnB6wur08HQ8w-fG-1HUmnuP-WtjazslgiwOLbtTKObPxym0_92xv9j-1nKbfM3Ipw6E6q6gY0ej3JK1iXpc8FvX0jZjMJYzPDyoFXmB2GWrMTsZW0M8DtLqC1ih4brsOBJzOahPNL9cxWlmYHVolJ2f2TkrACzd8hU_0uSV5Sx8QoFKeFZS8KkQDZzlxHqDM_JjwMeMGLXT_kqM4p3LH7jh5iZ13mwSU3-00_u0ty0-_T5bTPgXpk2OFGVgpXYVoHytWmWIQ7a2z13KD9Na7wULY76FZHsFi-X2OToUk_eSPJsshfbDEC3xghJommDjST8zSosti0ylO6YvLbkSHINJLe9QUxTjKLOlaWzYodo1K2yyQTqDY06CQ13Ug2q5htg",
+  "encryptedAt": "2026-12-11T07:15:03.443Z"
+}

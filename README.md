@@ -73,3 +73,15 @@ for related projects and shared tooling.
 [Repository](https://github.com/simoouahbiGHALINOA/eco-finance-analytics-engine) | [README](https://github.com/simoouahbiGHALINOA/eco-finance-analytics-engine#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-finance-analytics-engine/blob/main/LICENSE.md)
 
 </div>
+
+<!-- ECO-SYS PROFILE START -->
+## 🌿 Project and live website
+
+**Finance Analytics Engine** - Validated dated cash-flow aggregation with transparent period metrics.
+
+🔗 **Website:** [https://simoouahbighalinoa.github.io/eco-finance-analytics-engine/](https://simoouahbighalinoa.github.io/eco-finance-analytics-engine/)
+
+🌍 This repository is part of ECO-SYS. Developers, researchers, educators, and community members are invited to explore the project, share feedback, improve documentation, and propose practical changes through issues and pull requests.
+
+✨ **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
+<!-- ECO-SYS PROFILE END -->
